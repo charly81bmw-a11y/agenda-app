@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E2733">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#F3F4F0;color:#1E2733;font:17px/1.4 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:26px}
+a.b,button{display:inline-block;background:#1E2733;color:#fff;border:0;border-radius:12px;padding:14px 26px;font:600 18px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button.sec{background:#E2B33C;color:#1E2733}
+p{margin:0;max-width:420px;color:#66707C}
+</style></head><body>
+<img src="icono-192.png" alt="">
+<a class="b" id="abrir" href="#">Abrir la Agenda</a>
+<button class="sec" id="instalar" hidden>Instalar en este aparato</button>
+<p id="ayuda"></p>
+<script>
+// Único dato: el enlace de la Agenda. Sin la cuenta de Google de su dueño no se puede entrar.
+const AGENDA='https://script.google.com/macros/s/AKfycbwE7_9ORkHqTbkwwr-fwpNaIqUm7mhGcZNeZNzcBMIL32LkGtuLCuT_Dp169KU2jRAC/exec';
+const abrir=document.getElementById('abrir');abrir.href=AGENDA;
+const instalada=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(instalada){location.replace(AGENDA);}
+else{
+  const ios=/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document;
+  document.getElementById('ayuda').textContent=ios
+    ?'Para tenerla como aplicación: botón Compartir (cuadrado con flecha) → «Añadir a pantalla de inicio».'
+    :'Para tenerla como aplicación: menú ⋮ de Chrome → «Instalar aplicación» (o «Añadir a pantalla de inicio» → Instalar).';
+  let ev=null;const bi=document.getElementById('instalar');
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;bi.hidden=false;});
+  bi.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;bi.hidden=true;};
+}
+</script></body></html>
