@@ -20,12 +20,12 @@ iframe{position:fixed;top:env(safe-area-inset-top);left:0;width:100%;height:calc
 </style></head><body>
 <div id="esp"><img src="../icono-192.png" alt=""><p>Abriendo la Agenda…</p><p><a href="https://script.google.com/macros/s/AKfycbwE7_9ORkHqTbkwwr-fwpNaIqUm7mhGcZNeZNzcBMIL32LkGtuLCuT_Dp169KU2jRAC/exec" target="_blank" rel="noopener" style="color:#1E2733;font-weight:600">Si no carga, ábrela normal</a></p></div>
 <iframe id="ag" src="https://script.google.com/macros/s/AKfycbwE7_9ORkHqTbkwwr-fwpNaIqUm7mhGcZNeZNzcBMIL32LkGtuLCuT_Dp169KU2jRAC/exec" allow="microphone; clipboard-read; clipboard-write" title="Agenda"></iframe>
-<button id="entrar" hidden style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;background:#1E2733;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:600 16px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)">¿Sale error 401? Toca aquí para entrar con Google</button>
+<button id="entrar" hidden data-x style="position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;background:#1E2733;color:#fff;border:0;border-radius:12px;padding:12px 18px;font:600 16px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3)">¿Sale error 401? Toca aquí para entrar con Google</button>
 <script>
 // iPad/iPhone: el icono tiene su propia sesión. La primera vez hay que entrar con Google dentro del propio icono.
 const URL_AG='https://script.google.com/macros/s/AKfycbwE7_9ORkHqTbkwwr-fwpNaIqUm7mhGcZNeZNzcBMIL32LkGtuLCuT_Dp169KU2jRAC/exec';
-if(navigator.standalone&&!localStorage.getItem('entrado')){const b=document.getElementById('entrar');b.hidden=false;
-  b.onclick=()=>{localStorage.setItem('entrado','1');location.href=URL_AG;};}
+// En iPad/iPhone no se puede meter dentro (Safari bloquea la sesión de Google): se abre la Agenda directamente en la ventana del icono.
+if(navigator.standalone||/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document&&matchMedia('(display-mode: standalone)').matches){document.getElementById('ag').remove();location.replace(URL_AG);}
 // La Agenda dentro de la ventana del icono, a pantalla completa. Si no carga, debajo queda el enlace para abrirla normal.
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
