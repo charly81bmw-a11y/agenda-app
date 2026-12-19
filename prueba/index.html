@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E2733">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Agenda">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon-48.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#F3F4F0;overflow:hidden}
+#esp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:16px/1.4 system-ui,sans-serif;color:#66707C;text-align:center;padding:24px}
+#esp img{width:96px;height:96px;border-radius:22px}
+iframe{position:fixed;top:env(safe-area-inset-top);left:0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:transparent}
+#plan{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1E2733;color:#fff;border-radius:12px;padding:10px 16px;font:600 15px system-ui,sans-serif;text-decoration:none;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+</style></head><body>
+<div id="esp"><img src="../icono-192.png" alt=""><p>Abriendo la Agenda…</p></div>
+<iframe id="ag" src="https://script.google.com/macros/s/AKfycbwE7_9ORkHqTbkwwr-fwpNaIqUm7mhGcZNeZNzcBMIL32LkGtuLCuT_Dp169KU2jRAC/exec" allow="microphone; clipboard-read; clipboard-write" title="Agenda"></iframe>
+<a id="plan" href="https://script.google.com/macros/s/AKfycbwE7_9ORkHqTbkwwr-fwpNaIqUm7mhGcZNeZNzcBMIL32LkGtuLCuT_Dp169KU2jRAC/exec" target="_blank" rel="noopener">¿No carga? Ábrela normal</a>
+<script>
+// Prueba: la Agenda dentro de la ventana del icono, a pantalla completa. El botón de abajo se quita a los 12 s.
+setTimeout(()=>{const b=document.getElementById('plan');if(b)b.remove();},12000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
